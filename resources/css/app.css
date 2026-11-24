@@ -1,0 +1,27 @@
+/* custom */
+:root {
+  --bibliotech-primary: #004EFD;   /* Primary Indigo / Blue */
+  --bibliotech-dark: #212529;      /* Dark Navy / Charcoal[cite: 8] */
+  --bibliotech-light: #F8F9FA;     /* Light Background[cite: 8] */
+  --bibliotech-success: #198754;   /* Green / Available[cite: 8] */
+  --bibliotech-danger: #DC3545;    /* Red / Danger[cite: 8] */
+  --bibliotech-muted: #6C757D;     /* Gray / Muted[cite: 8] */
+}
+
+body {
+  background-color: var(--bibliotech-light);
+  color: var(--bibliotech-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Système typographique Segoe UI[cite: 8] */
+}
+
+/* Bouton principal aux couleurs de BiblioTech */
+.btn-bibliotech-primary {
+  background-color: var(--bibliotech-primary);
+  color: #ffffff;
+  border-radius: 8px; /* Ombre légère, rayon de 8px comme indiqué sur la charte[cite: 8] */
+}
+
+.btn-bibliotech-primary:hover {
+  background-color: #003ed8;
+  color: #ffffff;
+}
