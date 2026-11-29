@@ -3,37 +3,34 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User; // Import the User model
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Message extends Model
 {
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
-        'user_id',       // null pour un invité
-        'type',          // 'user', 'bot' ou 'contact'
-        'sender_name',   // nom saisi dans le formulaire de contact
-        'sender_email',  // email saisi dans le formulaire de contact
-        'content',       // contenu du message
-        'read_at',       // date de lecture par l'admin
+        'sender_id',
+        'receiver_id',
+        'subject',
+        'body',
+        'is_read',
     ];
 
-    /**
-     * Get the user that owns the message (if applicable).
-     */
     protected function casts(): array
     {
         return [
-            'read_at' => 'datetime',
+            'is_read' => 'boolean',
         ];
     }
- 
-    public function user()
+
+    // Expéditeur
+    public function sender(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'sender_id');
+    }
+
+    // Destinataire
+    public function receiver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'receiver_id');
     }
 }
-

@@ -1,27 +1,130 @@
-/* custom */
+@import url('https://fonts.bunny.net/css?family=inter:400,600|space-grotesk:500,700|jetbrains-mono:400&display=swap');
+
+/* Pour changer la couleur principale : modifier --bt-navy (et --bs-primary / --bs-primary-rgb) */
 :root {
-  --bibliotech-primary: #004EFD;   /* Primary Indigo / Blue */
-  --bibliotech-dark: #212529;      /* Dark Navy / Charcoal[cite: 8] */
-  --bibliotech-light: #F8F9FA;     /* Light Background[cite: 8] */
-  --bibliotech-success: #198754;   /* Green / Available[cite: 8] */
-  --bibliotech-danger: #DC3545;    /* Red / Danger[cite: 8] */
-  --bibliotech-muted: #6C757D;     /* Gray / Muted[cite: 8] */
+  --bt-navy: #2F4052;
+  --bt-ink: #171C21;
+  --bt-bg: #eedcb3e5;
+  --bt-terracotta: #C85A32;
+  --bt-success: #158754;
+  --bt-danger: #E13648;
+  --bt-muted: #5E666E;
+  --bt-border: #E6E1D6;
+
+  /* alias conservés pour les vues existantes */
+  --bibliotech-primary: var(--bt-navy);
+  --bibliotech-dark: var(--bt-ink);
+  --bibliotech-light: var(--bt-bg);
+  --bibliotech-success: var(--bt-success);
+  --bibliotech-danger: var(--bt-danger);
+  --bibliotech-muted: var(--bt-muted);
+  --bt-primary: var(--bt-navy);
+  --bt-dark: var(--bt-ink);
+  --hc-up: var(--bt-success);
+  --hc-down: var(--bt-danger);
+
+  /* Bootstrap 5.3 */
+  --bs-primary: #2F4052;
+  --bs-primary-rgb: 47, 64, 82;
+  --bs-link-color: #2F4052;
+  --bs-link-color-rgb: 47, 64, 82;
+  --bs-link-hover-color: #1F2C39;
+  --bs-link-hover-color-rgb: 31, 44, 57;
+  --bs-body-bg: #F8F5EE;
+  --bs-body-color: #171C21;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-border-radius: 8px;
+  --bs-border-color: #E6E1D6;
 }
 
-body {
-  background-color: var(--bibliotech-light);
-  color: var(--bibliotech-dark);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Système typographique Segoe UI[cite: 8] */
+body { background-color: var(--bt-bg); color: var(--bt-ink); }
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .navbar-brand {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
-/* Bouton principal aux couleurs de BiblioTech */
-.btn-bibliotech-primary {
-  background-color: var(--bibliotech-primary);
-  color: #ffffff;
-  border-radius: 8px; /* Ombre légère, rayon de 8px comme indiqué sur la charte[cite: 8] */
+/* ---------- Boutons ---------- */
+.btn { border-radius: 8px; font-weight: 600; }
+
+.btn-primary {
+  --bs-btn-bg: #2F4052; --bs-btn-border-color: #2F4052;
+  --bs-btn-hover-bg: #233140; --bs-btn-hover-border-color: #233140;
+  --bs-btn-active-bg: #1B2631; --bs-btn-active-border-color: #1B2631;
+  --bs-btn-disabled-bg: #2F4052; --bs-btn-disabled-border-color: #2F4052;
+  --bs-btn-focus-shadow-rgb: 47, 64, 82;
+}
+.btn-outline-primary {
+  --bs-btn-color: #2F4052; --bs-btn-border-color: #2F4052;
+  --bs-btn-hover-bg: #2F4052; --bs-btn-hover-border-color: #2F4052;
+  --bs-btn-active-bg: #233140; --bs-btn-active-border-color: #233140;
+  --bs-btn-focus-shadow-rgb: 47, 64, 82;
+}
+.btn-bibliotech-primary, .btn-bt-primary {
+  background-color: var(--bt-navy); color: #fff; border: 1px solid var(--bt-navy);
+  transition: background-color .2s ease;
+}
+.btn-bibliotech-primary:hover, .btn-bt-primary:hover { background-color: #233140; color: #fff; }
+.btn-bt-light { background-color: #fff; color: var(--bt-navy); border: 1px solid #fff; }
+.btn-bt-light:hover { background-color: #EEF0F1; color: var(--bt-navy); }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--bt-navy);
+  box-shadow: 0 0 0 .2rem rgba(47, 64, 82, .2);
+}
+.nav-pills { --bs-nav-pills-link-active-bg: #2F4052; }
+
+/* ---------- Navigation ---------- */
+.navbar { background-color: var(--bt-navy) !important; }
+.navbar .nav-link { color: #D5DCE3; }
+.navbar .nav-link:hover { color: #fff; }
+.navbar .nav-link.active { color: #fff; border-bottom: 2px solid var(--bt-terracotta); }
+.navbar-brand { color: #fff; font-weight: 700; }
+.navbar-brand .bi {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px; background: #fff; color: var(--bt-navy);
 }
 
-.btn-bibliotech-primary:hover {
-  background-color: #003ed8;
-  color: #ffffff;
+/* ---------- Accueil ---------- */
+.bt-hero { background-color: var(--bt-ink); color: #fff; padding: 3.5rem 0; }
+.bt-hero p { color: #C3CBD3; }
+.text-terracotta { color: var(--bt-terracotta); }
+
+.card-bibliotech, .card-custom {
+  background-color: #fff; border: 1px solid var(--bt-border); border-radius: 8px;
 }
+.card-bibliotech { transition: transform .2s ease, box-shadow .2s ease; }
+.card-bibliotech:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
+
+.bt-cover {
+  width: 100%; height: 180px; border-radius: 8px; object-fit: cover;
+  display: flex; align-items: flex-end; padding: 14px; color: #fff;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem;
+}
+.bt-cv-0 { background-color: #2F4052; }
+.bt-cv-1 { background-color: #171C21; }
+.bt-cv-2 { background-color: #3E5568; }
+.bt-cv-3 { background-color: #C85A32; }
+
+/* ---------- Badges et pastilles ---------- */
+.badge-dispo, .badge-indispo, .status-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+}
+.badge-dispo::before, .badge-indispo::before, .status-chip::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+}
+.badge-dispo, .status-up { background-color: #E4F3EB; color: #0F6B41; }
+.badge-indispo, .status-down { background-color: #FDECEE; color: #B4232F; }
+
+/* ---------- Administration ---------- */
+.eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .75rem;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--bt-muted);
+}
+.data-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ---------- Chat ---------- */
+.chat-card { border-radius: 12px; border: 1px solid var(--bt-border); overflow: hidden; }
+.chat-header-bt { background-color: var(--bt-navy); color: #fff; }
+.chat-user { background-color: var(--bt-navy); color: #fff; border-radius: 12px 12px 0 12px; }
+.chat-bot { background-color: #F1EEE7; color: var(--bt-ink); border-radius: 12px 12px 12px 0; }

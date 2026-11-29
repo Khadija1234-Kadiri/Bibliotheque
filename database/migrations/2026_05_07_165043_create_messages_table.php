@@ -4,28 +4,20 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     */
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-                 $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-            // 'user' et 'bot' pour le chat, 'contact' pour le formulaire de contact
-            $table->string('type')->default('user');
-            $table->string('sender_name')->nullable();
-            $table->string('sender_email')->nullable();
-            $table->text('content');
-            $table->timestamp('read_at')->nullable();
+            $table->foreignId('sender_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('receiver_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('subject')->nullable();
+            $table->text('body');
+            $table->boolean('is_read')->default(false);
             $table->timestamps();
         });
     }
-    /**
-     * Reverse the migrations.
-     */
+
     public function down(): void
     {
         Schema::dropIfExists('messages');

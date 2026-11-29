@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,9 +15,17 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.login');
+        $targetBookTitle = null;
+
+        // Un visiteur a cliqué sur « Télécharger » : après connexion, il revient sur le téléchargement
+        if ($request->filled('intended_book') && $book = Book::find($request->integer('intended_book'))) {
+            $targetBookTitle = $book->title;
+            session(['url.intended' => route('books.download', $book)]);
+        }
+
+        return view('auth.login', compact('targetBookTitle'));
     }
 
     /**
