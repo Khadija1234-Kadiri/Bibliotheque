@@ -37,12 +37,12 @@ class Book extends Model
     }
 
     // URL publique de la couverture
-    public function getCoverUrlAttribute(): ?string
-    {
-        return $this->cover_path
-            ? Storage::disk('public')->url($this->cover_path)
-            : null;
-    }
+    public function getCoverUrlAttribute()
+{
+    return $this->cover_path
+        ? Storage::disk('public')->url($this->cover_path)
+        : null;
+}
 
     // Recherche des livres
     public function scopeSearch(

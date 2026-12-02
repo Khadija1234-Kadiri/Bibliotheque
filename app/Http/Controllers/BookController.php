@@ -16,17 +16,69 @@ class BookController extends Controller
 
     /* ===================== PUBLIC ===================== */
 
-    public function index(Request $request)
-    {
-        $books = Book::search($request->query('q'))->latest()->get();
+   public function index(Request $request)
+{
+    // Recherche des ouvrages
+    $query = Book::search($request->query('q'));
 
-        return view('books.index', compact('books'));
+    // Filtrage par catégorie
+    if ($request->filled('category')) {
+        $query->where('category', $request->query('category'));
     }
+
+    // Pagination
+    $books = $query->latest()->paginate(9)->withQueryString();
+
+    // Nombre total d'ouvrages
+    $totalBooks = Book::count();
+
+    // Nombre d'ouvrages par catégorie
+    $categories = Book::query()
+        ->whereNotNull('category')
+        ->where('category', '!=', '')
+        ->selectRaw('category, COUNT(*) as count')
+        ->groupBy('category')
+        ->orderBy('category')
+        ->pluck('count', 'category');
+
+    return view('books.index', compact(
+        'books',
+        'categories',
+        'totalBooks'
+    ));
+}
 
     public function show(Book $book)
     {
         return view('books.show', compact('book'));
     }
+    
+     public function read(Book $book)
+{
+    abort_unless($book->is_available, 404);
+
+    $disk = Storage::disk('local');
+
+    abort_unless(
+        $book->file_path && $disk->exists($book->file_path),
+        404,
+        'Fichier du livre introuvable.'
+    );
+
+    $path = $disk->path($book->file_path);
+
+    abort_unless(
+        strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'pdf',
+        415,
+        'Ce format ne peut pas être affiché dans le lecteur PDF.'
+    );
+
+    return response()->file($path, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="livre.pdf"',
+    ]);
+}
+
 
     /* ===================== COMPTE REQUIS ===================== */
 

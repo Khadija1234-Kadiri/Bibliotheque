@@ -26,12 +26,49 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact('membersCount', 'booksCount', 'unreadMessagesCount', 'books'));
     }
 
+
     public function users()
     {
         $users = User::orderByRaw("role = 'admin' desc")->latest()->get();
 
         return view('admin.users.index', compact('users'));
     }
+
+
+
+public function updateRole(Request $request, User $user)
+{
+    // Empêcher l'administrateur de modifier son propre rôle
+    abort_if(
+        $request->user()->is($user),
+        403,
+        'Vous ne pouvez pas modifier votre propre rôle.'
+    );
+
+    $validated = $request->validate([
+        'role' => ['required', 'in:member,admin'],
+    ]);
+
+    // Empêcher la suppression du dernier administrateur
+    if (
+        $user->isAdmin() &&
+        $validated['role'] === 'member' &&
+        User::where('role', 'admin')->count() <= 1
+    ) {
+        return back()->withErrors([
+            'role' => 'Impossible de rétrograder le dernier administrateur.',
+        ]);
+    }
+
+    // Affectation directe : role reste absent de $fillable
+    $user->role = $validated['role'];
+    $user->save();
+
+    return back()->with('success', 'Rôle modifié avec succès.');
+}
+
+
+
 
     public function destroyUser(User $user)
     {

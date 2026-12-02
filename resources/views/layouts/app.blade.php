@@ -1,58 +1,73 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Biblio Tech')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @include('layouts._head')
+    <title>@yield('title', 'BiblioTech')</title>
 </head>
-<body class="bg-[#F7F6F2] text-[#1E293B] antialiased min-h-screen flex flex-col">
+<body class="flex min-h-screen flex-col bg-cream font-sans text-ink antialiased">
+    @php
+        $authUser = auth()->user();
+        $isAdmin  = $authUser && $authUser->isAdmin();
+        $link = fn (bool $active) => $active
+            ? 'border-b-2 border-terra pb-1 text-white'
+            : 'text-[#D5DCE3] hover:text-white';
+    @endphp
 
-    <header class="bg-[#F7F6F2] border-b border-stone-200/80">
-<div class="max-w-6xl mx-auto px-6 min-h-16 py-3 flex flex-wrap items-center justify-between gap-4">            <a href="{{ route('books.index') }}" class="text-lg font-semibold tracking-tight text-slate-900">
-                Biblio Tech
+    <header class="bg-navy text-white">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+            <a href="{{ route('books.index') }}" class="flex items-center gap-2.5 font-display text-lg font-bold">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-white" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F4052" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>
+                    </svg>
+                </span>
+                BiblioTech
             </a>
 
-            @if(request()->is('admin*'))
-            <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-700">                    <a href="{{ route('admin.dashboard') }}" class="hover:text-slate-950">Tableau de bord</a>
-                    <a href="{{ route('admin.books.index') }}" class="hover:text-slate-950">Livres</a>
-                    <a href="{{ route('admin.users.index') }}" class="hover:text-slate-950">Utilisateurs</a>
-                    <a href="{{ route('admin.messages.index') }}" class="hover:text-slate-950">Messages</a>
-                    <form method="POST" action="{{ route('logout') }}" class="inline">
+            @if($isAdmin)
+                <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                    <a href="{{ route('admin.dashboard') }}" class="{{ $link(request()->routeIs('admin.dashboard')) }}">Tableau de bord</a>
+                    <a href="{{ route('admin.books.index') }}" class="{{ $link(request()->routeIs('admin.books.*')) }}">Livres</a>
+                    <a href="{{ route('admin.users.index') }}" class="{{ $link(request()->routeIs('admin.users.*')) }}">Utilisateurs</a>
+                    <a href="{{ route('admin.messages.index') }}" class="{{ $link(request()->routeIs('admin.messages.*')) }}">Messages</a>
+                    <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-slate-600 hover:text-slate-950">Se déconnecter</button>
+                        <button type="submit" class="btn btn-ghost">Se déconnecter</button>
                     </form>
                 </nav>
-            @elseif(auth()->check())
-                <nav class="flex items-center gap-6 text-sm font-medium text-slate-700">
-                    <a href="{{ route('books.index') }}" class="hover:text-slate-950">Catalogue</a>
-                    <a href="{{ route('contact.create') }}" class="hover:text-slate-950">Contact</a>
-                    <a href="{{ route('chat.index') }}" class="hover:text-slate-950">Chat</a>
-                    <a href="{{ route('profile.edit') }}" class="hover:text-slate-950">Mon profil</a>
-                    <form method="POST" action="{{ route('logout') }}" class="inline">
+            @elseif($authUser)
+                <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                    <a href="{{ route('books.index') }}" class="{{ $link(request()->routeIs('books.*')) }}">Catalogue</a>
+                    <a href="{{ route('contact.create') }}" class="{{ $link(request()->routeIs('contact.*')) }}">Contact</a>
+                    <a href="{{ route('chat.index') }}" class="{{ $link(request()->routeIs('chat.*')) }}">Chat</a>
+                    <a href="{{ route('profile.edit') }}" class="{{ $link(request()->routeIs('profile.*')) }}">Mon profil</a>
+                    <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="text-slate-600 hover:text-slate-950">Se déconnecter</button>
+                        <button type="submit" class="btn btn-ghost">Se déconnecter</button>
                     </form>
                 </nav>
             @else
-                <nav class="flex items-center gap-6 text-sm font-medium text-slate-700">
-                    <a href="{{ route('books.index') }}" class="hover:text-slate-950">Catalogue</a>
-                    <a href="{{ route('login') }}" class="hover:text-slate-950">Se connecter</a>
-                    <a href="{{ route('register') }}" class="hover:text-slate-950">Créer un compte</a>
+                <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                    <a href="{{ route('books.index') }}" class="{{ $link(request()->routeIs('books.*')) }}">Catalogue</a>
+                    <a href="{{ route('login') }}" class="btn btn-ghost">Se connecter</a>
+                    <a href="{{ route('register') }}" class="btn btn-light">Créer un compte</a>
                 </nav>
             @endif
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
+    @hasSection('hero')
+        @yield('hero')
+    @endif
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
         @if(session('success'))
-            <div class="mb-6 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
+            <div class="mb-6 rounded-lg border border-[#B7DEC9] bg-[#E4F3EB] px-4 py-3 text-sm text-[#0F6B41]" role="status">
                 {{ session('success') }}
             </div>
         @endif
 
         @yield('content')
     </main>
-
 </body>
 </html>

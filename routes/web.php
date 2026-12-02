@@ -23,7 +23,8 @@ Route::middleware('auth')->group(function () {
             ? redirect()->route('admin.dashboard')
             : redirect()->route('books.index');
     })->name('dashboard');
-
+    Route::get('/livres/{book}/lire', [BookController::class, 'read'])
+    ->name('books.read');
     Route::get('/livres/{book}/telecharger', [BookController::class, 'download'])->name('books.download');
 
     Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
@@ -52,6 +53,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/livres/{book}', [BookController::class, 'destroy'])->name('books.destroy');
 
     Route::get('/utilisateurs', [DashboardController::class, 'users'])->name('users.index');
+    Route::patch('/utilisateurs/{user}/role',[DashboardController::class, 'updateRole'])->name('users.role.update');
     Route::delete('/utilisateurs/{user}', [DashboardController::class, 'destroyUser'])->name('users.destroy');
 
     Route::get('/messages', [DashboardController::class, 'messages'])->name('messages.index');
