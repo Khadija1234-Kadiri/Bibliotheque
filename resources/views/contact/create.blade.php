@@ -22,7 +22,7 @@
         <h1 class="font-display text-4xl font-bold">Contacter l'administration</h1>
         <p class="mt-3 text-muted">
             Une question sur un livre, un fichier manquant, une suggestion ?
-            Écrivez-nous, nous vous répondrons par e-mail.
+            Écrivez-nous.
         </p>
     </header>
 
